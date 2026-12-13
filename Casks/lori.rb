@@ -1,19 +1,16 @@
 # Homebrew Cask for Lori.
 #
-# This file belongs in your TAP repo, not here — create a PUBLIC GitHub repo named
-# `homebrew-lori` and put this at `Casks/lori.rb`. Users then install with:
+# This copy is the source of truth. The published copy lives in the public tap repo
+# `MatheusChein/homebrew-lori` at `Casks/lori.rb`; users install with:
 #
-#     brew install --cask MatheusChein/lori/lori
+#     brew install --cask matheuschein/lori/lori
 #
-# (This copy is kept in the main repo as the source of truth; copy/sync it to the tap
-# on each release.)
-#
-# Per release, update `version` + `sha256` (sha256: `shasum -a 256 dist/Lori.dmg`),
-# upload the notarized Lori.dmg to a PUBLIC, stable, versioned URL (the code repo is
-# private, so use a public releases repo or your webpage's host), and point `url` at it.
+# Per release: set `version` and `sha256` (release.sh prints the sha256), then copy
+# this file to the tap and push it. The dmg is served from the versioned URL below,
+# which release.sh publishes under site/download/.
 cask "lori" do
-  version "0.4.0"
-  sha256 "ee0741dde57238d717f79339cb80951aa1fce239b99cfab446a7a8c69d973b23"
+  version "0.5.0"
+  sha256 "284d8fde8c8732a22101ccbb5b5e93143cbeb638a6c417e87d28d233ac6118be"
 
   url "https://lori-app.sh/download/v#{version}/Lori.dmg"
   name "Lori"
@@ -29,7 +26,7 @@ cask "lori" do
     strategy :sparkle
   end
 
-  depends_on macos: :ventura # SwiftUI NavigationSplitView needs macOS 13+
+  depends_on macos: :ventura # Lori needs macOS 13+
 
   app "Lori.app"
 
@@ -38,7 +35,7 @@ cask "lori" do
 
     To finish setup, open Lori → Preferences → Setup and:
       • Grant Accessibility (so the popup can follow your cursor), and
-      • Add the shell integration for fish or zsh (one click — no terminal).
+      • Add the shell integration for fish or zsh (one click, no terminal).
 
     Then open a new terminal tab.
   EOS
@@ -46,7 +43,7 @@ cask "lori" do
   uninstall quit: "com.matheuschein.lori"
 
   # `brew uninstall --cask --zap lori` also removes these. The shell-config line is
-  # NOT touched here (editing dotfiles from a cask is unsafe) — remove it from
+  # NOT touched here (editing dotfiles from a cask is unsafe): remove it from
   # Lori → Preferences → Setup → Remove before uninstalling.
   zap trash: [
     "~/Library/Preferences/com.matheuschein.lori.plist",
