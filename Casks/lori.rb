@@ -9,8 +9,8 @@
 # this file to the tap and push it. The dmg is served from the versioned URL below,
 # which release.sh publishes under site/download/.
 cask "lori" do
-  version "0.5.0"
-  sha256 "284d8fde8c8732a22101ccbb5b5e93143cbeb638a6c417e87d28d233ac6118be"
+  version "0.5.1"
+  sha256 "1a3c57ac231ed80a40d6972d709909696d0b910c73e5c270b22ba91718374a7a"
 
   url "https://lori-app.sh/download/v#{version}/Lori.dmg"
   name "Lori"
